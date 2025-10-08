@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Help the Needy — Благотворительный фонд</title>
+  <meta name="description" content="Благотворительный фонд Help the Needy — помощь детям, пожилым, медицинская поддержка и развитие сообществ в Кыргызстане." />
+ <style>
+    :root{
+      --accent: #0cc0df;
+      --accent-dark: #0aa7bf;
+      --text: #0b2a2a;
+      --muted: #6b6b6b;
+      --card-bg: #ffffff;
+      --page-bg: #f5f7f8;
+      --max-width: 1000px;
+      --pad: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background:var(--page-bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    header.site-header{
+      background:linear-gradient(90deg,var(--accent), var(--accent-dark));
+      color:#fff;
+      padding:14px var(--pad);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      max-width: 70%;
+    }
+    .brand img{
+      width:64px;
+      height:64px;
+      object-fit:contain;
+      border-radius:10px;
+      background:rgba(255,255,255,0.15);
+      padding:6px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:20px;
+      line-height:1.05;
+      font-weight:700;
+    }
+    .brand p{
+      margin:0;
+      font-size:12px;
+      opacity:0.95;
+    }
+    nav.site-nav{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    nav.site-nav a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:6px;
+    }
+    nav.site-nav a:focus,
+    nav.site-nav a:hover{
+      background:rgba(255,255,255,0.12);
+      outline:none;
+    }
+    .controls{display:flex;align-items:center;gap:10px}
+    .lang-switcher button{
+      border: none;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding:6px 10px;
+      border-radius:6px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+
+    .lang-switcher button[aria-pressed="true"]{
+      background:#fff;
+      color:#0cc0df;
+    }
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:0;
+      color:#fff;
+      font-size:20px;
+      cursor:pointer;
+    }
+    main{
+      max-width:var(--max-width);
+      margin:24px auto;
+      padding: var(--pad);
+      padding-left: calc(var(--pad) + 8px);
+    }
+    .section-card{
+      background:var(--card-bg);
+      border-radius:10px;
+      padding:18px;
+      box-shadow: 0 6px 18px rgba(11,42,42,0.06);
+      margin-bottom:18px;
+      border-left:6px solid var(--accent);
+    }
+    .section-card h2{
+      margin-top:0;
+      color:var(--accent-dark);
+      font-size:18px;
+    }
+    .section-card p{ margin: 10px 0; color:var(--text) }
+    .section-card ul, .section-card ol{
+      margin:10px 0 10px 1.1rem;
+      color:var(--text);
+    }
+    .media-wrapper{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:12px;
+    }
+    video.responsive{
+      width:100%;
+      max-width:900px;
+      height:auto;
+      border-radius:8px;
+      box-shadow:0 6px 18px rgba(11,42,42,0.08);
+      background:#000;
+    }
+    .donate {
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:flex-start;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+    .donate a.button{
+      background:var(--accent-dark);
+      color:#fff;
+      padding:10px 18px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 6px 14px rgba(10,167,191,0.18);
+    }
+    .donate .details{
+      font-size:14px;
+      color:var(--muted);
+      line-height:1.4;
+    }
+    footer{
+      max-width:var(--max-width);
+      margin:12px auto 40px;
+      padding: var(--pad);
+      padding-left: calc(var(--pad) + 8px);
+      color:var(--muted);
+      font-size:13px;
+      text-align:left;
+    }
+    @media (max-width:900px){
+      .brand h1{font-size:16px}
+      nav.site-nav{gap:8px}
+    }
+    @media (max-width:700px){
+      header.site-header{padding:12px}
+      .mobile-toggle{display:block}
+      nav.site-nav{
+        position:fixed;
+        left:0; right:0;
+        top:66px;
+        background:linear-gradient(180deg,var(--accent),var(--accent-dark));
+        padding:12px;
+        flex-direction:column;
+        gap:8px;
+        transform:translateY(-140%);
+        transition:transform .28s ease;
+        z-index:50;
+        border-bottom-left-radius:10px;
+        border-bottom-right-radius:10px;
+      }
+      nav.site-nav.open{
+        transform:translateY(0);
+      }
+      .brand{max-width:60%}
+      main{padding-left:14px;padding-right:14px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand" aria-label="Help the Needy brand">
+      <img src="HELP-THE-NEEDY-_6_.webp" alt="Логотип фонда Help the Needy (бабочка)" />
+      <div>
+        <h1 id="title">Благотворительный фонд «Help the Needy»</h1>
+        <p id="tagline">Помогаем детям, пожилым и сообществам в Кыргызстане</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="siteNav">☰</button>
+
+      <nav id="siteNav" class="site-nav" role="navigation" aria-label="Главная навигация">
+        <a href="#about" id="nav-about">О фонде</a>
+        <a href="#programs" id="nav-programs">Программы</a>
+        <a href="#how" id="nav-how">Как помочь</a>
+        <a href="#contacts" id="nav-contacts">Контакты</a>
+      </nav>
+
+      <div class="lang-switcher" role="tablist" aria-label="Выбор языка">
+        <button onclick="setLang('ru')" id="lang-ru" aria-pressed="true">Рус</button>
+        <button onclick="setLang('en')" id="lang-en" aria-pressed="false">Eng</button>
+        <button onclick="setLang('kg')" id="lang-kg" aria-pressed="false">Kgz</button>
+      </div>
+    </div>
+  </header>
+
+  <main role="main">
+    <!-- О фонде -->
+    <section id="about" class="section-card" aria-labelledby="about-title">
+      <h2 id="about-title">Введение</h2>
+      <p id="about-intro">Мы рады представить нашу работу и рассказать о том, как мы помогаем нуждающимся людям в Кыргызстане. Наш фонд был основан с целью улучшения качества жизни наиболее уязвимых слоев общества, предоставления помощи в трудных жизненных ситуациях и содействия развитию социальных инициатив.</p>
+
+      <h3 id="about-history-title">История фонда</h3>
+      <p id="about-history-1">Благотворительный фонд «Help the Needy» был создан в 1998 году группой неравнодушных граждан, стремящихся оказать поддержку тем, кто наиболее в ней нуждается.</p>
+      <p id="about-history-2">С момента своего основания, фонд помог более 5000 человек, предоставив им необходимую помощь и поддержку. Мы гордимся достигнутыми результатами и стремимся к дальнейшему расширению наших программ, чтобы ещё больше людей могли получить помощь, необходимую для достойной жизни.</p>
+
+      <h3 id="mission-title">Миссия и ценности</h3>
+      <p id="mission-text"><strong>Наша миссия:</strong> Мы стремимся обеспечить поддержку и заботу тем, кто находится в трудной жизненной ситуации, предоставляя помощь, необходимую для преодоления вызовов и улучшения их качества жизни.</p>
+      <ul id="mission-list">
+        <li><strong>Сострадание:</strong> Мы верим в силу доброты и сострадания, которые могут изменить жизнь к лучшему.</li>
+        <li><strong>Ответственность:</strong> Мы ответственно подходим к распределению ресурсов, обеспечивая прозрачность и отчётность в нашей работе.</li>
+        <li><strong>Сотрудничество:</strong> Мы активно работаем с партнёрами, волонтёрами и донорами, чтобы достигать наилучших результатов.</li>
+      </ul>
+    </section>
+
+    <!-- Программы -->
+    <section id="programs" class="section-card" aria-labelledby="programs-title">
+      <h2 id="programs-title">Наши основные программы</h2>
+
+      <div class="program" data-index="0">
+        <h3 class="program-title">1. Программа помощи детям</h3>
+        <p class="program-text">Поддержка детей из малообеспеченных семей, включая предоставление образовательных материалов, одежды и продуктов питания. Мы сотрудничаем со школами и местными инициативами для целевого распределения помощи.</p>
+      </div>
+
+      <div class="program" data-index="1">
+        <h3 class="program-title">2. Программа медицинской помощи</h3>
+        <p class="program-text">Обеспечение медицинской поддержки для тех, кто не может позволить себе дорогостоящее лечение или лекарства. Мы помогаем с диагностикой, оплатой лечения и доставкой необходимых медикаментов.</p>
+      </div>
+
+      <div class="program" data-index="2">
+        <h3 class="program-title">3. Программа поддержки пожилых людей</h3>
+        <p class="program-text">Предоставление помощи пожилым людям, которые остались без поддержки, включая доставку продуктов питания и необходимого ухода. Особое внимание уделяется одиноким и маломобильным гражданам.</p>
+      </div>
+
+      <div class="program" data-index="3">
+        <h3 class="program-title">4. Программа развития местных сообществ</h3>
+        <p class="program-text">Содействие устойчивому развитию местных сообществ через создание образовательных и культурных программ, поддержку инициатив по трудоустройству и развитию малого бизнеса.</p>
+      </div>
+    </section>
+
+    <!-- ВИДЕО -->
+    <section class="section-card media-wrapper" aria-label="Video about the foundation">
+      <div style="width:100%;">
+        <video class="responsive" controls playsinline preload="metadata" poster="IMG_0858.mp4">
+          <source src="IMG_0858.mp4" type="video/mp4">
+        </video>
+        <p id="video-fallback" style="margin-top:8px; text-align:center;"> <a id="video-download" href="IMG_0858.mp4">Download video</a>.</p>
+      </div>
+    </section>
+
+    <!-- Как помочь -->
+    <section id="how" class="section-card" aria-labelledby="how-title">
+      <h2 id="how-title">Как вы можете помочь?</h2>
+      <p id="how-intro">Мы ценим любую поддержку — от регулярных пожертвований до волонтерской помощи и распространения информации о нашей деятельности.</p>
+      <ol id="how-list">
+        <li><strong>Финансовая поддержка:</strong> Ваши пожертвования помогут нам расширять программы и охват.</li>
+        <li><strong>Волонтерство:</strong> Присоединяйтесь к нашей команде волонтёров и помогайте в проектах на местах.</li>
+        <li><strong>Информационная поддержка:</strong> Расскажите о фонде друзьям и в социальных сетях — это помогает находить новых доноров и партнёров.</li>
+      </ol>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="section-card" aria-labelledby="contacts-title">
+      <h2 id="contacts-title">Контакты</h2>
+      <p id="contacts-block">
+        Электронная почта: <a id="contacts-email" href="mailto:helptneneedy@gmail.com">helptneneedy@gmail.com</a><br>
+        Телефон: <a id="contacts-phone" href="tel:+996995655577">+996 995 655 577</a>
+      </p>
+    </section>
+
+    <!-- Заключение / Призыв -->
+    <section id="conclusion" class="section-card" aria-labelledby="conclusion-title">
+      <h2 id="conclusion-title">Заключение</h2>
+      <p id="conclusion-text">Мы благодарим всех, кто поддерживает наш фонд. Ваша помощь делает возможным то, чтобы больше людей получали необходимую поддержку в трудных жизненных ситуациях. Вместе мы можем изменить мир к лучшему. Станьте частью нашей команды и помогите нам помогать!</p>
+
+      <!-- Кнопка пожертвовать и реквизиты (пример) -->
+      <div class="donate" aria-label="Пожертвовать">
+        <a class="button" id="donate-button" href="https://paysend.com/" target="_blank" rel="noopener">Пожертвовать</a>
+        <div class="details" id="donate-details">
+          <div id="donate-title">Реквизиты:</div>
+          <div id="donate-card">Номер карты: <strong id="sample-card">4728 8800 8904 7086</strong></div>
+          <div id="donate-country">Страна: <strong id="sample-country">Кыргызстан</strong></div>
+          <div id="donate-name">ФИ: <strong id="sample-name">TALANTBEK KACHYKEEV</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p id="footer-copy">© <span id="year"></span> Благотворительный фонд «Help the Needy». Все права защищены.</p>
+  </footer>
+
+  <!-- ========== JAVASCRIPT: i18n + поведение меню ========== -->
+  <script>
+    const content = {
+      ru: {
+        langCode: 'ru',
+        title: "Благотворительный фонд «Help the Needy»",
+        tagline: "Помогаем детям, пожилым и сообществам в Кыргызстане",
+        nav: ["О фонде","Программы","Как помочь","Контакты"],
+        aboutTitle: "Введение",
+        aboutIntro: "Мы рады представить нашу работу и рассказать о том, как мы помогаем нуждающимся людям в Кыргызстане. Наш фонд был основан с целью улучшения качества жизни наиболее уязвимых слоев общества, предоставления помощи в трудных жизненных ситуациях и содействия развитию социальных инициатив.",
+        aboutHistoryTitle: "История фонда",
+        aboutHistory1: "Благотворительный фонд «Help the Needy» был создан в 1998 году группой неравнодушных граждан, стремящихся оказать поддержку тем, кто наиболее в ней нуждается.",
+        aboutHistory2: "С момента своего основания, фонд помог более 5000 человек, предоставив им необходимую помощь и поддержку. Мы гордимся достигнутыми результатами и стремимся к дальнейшему расширению наших программ, чтобы ещё больше людей могли получить помощь, необходимую для достойной жизни.",
+        missionTitle: "Миссия и ценности",
+        missionText: "Наша миссия: Мы стремимся обеспечить поддержку и заботу тем, кто находится в трудной жизненной ситуации, предоставляя помощь, необходимую для преодоления вызовов и улучшения их качества жизни.",
+        missionList: [
+          "Сострадание: Мы верим в силу доброты и сострадания, которые могут изменить жизнь к лучшему.",
+          "Ответственность: Мы ответственно подходим к распределению ресурсов, обеспечивая прозрачность и отчётность в нашей работе.",
+          "Сотрудничество: Мы активно работаем с партнёрами, волонтёрами и донорами, чтобы достигать наилучших результатов."
+        ],
+        programsTitle: "Наши основные программы",
+        programs: {
+          p1Title: "1. Программа помощи детям",
+          p1Text: "Поддержка детей из малообеспеченных семей, включая предоставление образовательных материалов, одежды и продуктов питания. Мы сотрудничаем со школами и местными инициативами для целевого распределения помощи.",
+          p2Title: "2. Программа медицинской помощи",
+          p2Text: "Обеспечение медицинской поддержки для тех, кто не может позволить себе дорогостоящее лечение или лекарства. Мы помогаем с диагностикой, оплатой лечения и доставкой необходимых медикаментов.",
+          p3Title: "3. Программа поддержки пожилых людей",
+          p3Text: "Предоставление помощи пожилым людям, которые остались без поддержки, включая доставку продуктов питания и необходимого ухода. Особое внимание уделяется одиноким и маломобильным гражданам.",
+          p4Title: "4. Программа развития местных сообществ",
+          p4Text: "Содействие устойчивому развитию местных сообществ через создание образовательных и культурных программ, поддержку инициатив по трудоустройству и развитию малого бизнеса."
+        },
+        howTitle: "Как вы можете помочь?",
+        howIntro: "Мы ценим любую поддержку — от регулярных пожертвований до волонтерской помощи и распространения информации о нашей деятельности.",
+        howList: [
+          "Финансовая поддержка: ваши пожертвования помогут расширять программы и охват.",
+          "Волонтерство: присоединяйтесь к нашей команде волонтёров и помогайте в проектах на местах.",
+          "Информационная поддержка: расскажите о фонде друзьям и в социальных сетях — это помогает находить новых доноров и партнёров."
+        ],
+        contacts: {
+          email: "helptneneedy@gmail.com",
+          phone: "+996995655577"
+        },
+        conclusion: "Мы благодарим всех, кто поддерживает наш фонд. Ваша помощь делает возможным то, чтобы больше людей получали необходимую поддержку в трудных жизненных ситуациях. Вместе мы можем изменить мир к лучшему.",
+        donate: {
+          button: "Пожертвовать",
+          detailsTitle: "Реквизиты:",
+          cardLabel: "Номер карты:",
+          countryLabel: "Страна:",
+          nameLabel: "ФИ:"
+        },
+        footer: "© {year} Благотворительный фонд «Help the Needy». Все права защищены.",
+        
+      },
+
+      en: {
+        langCode: 'en',
+        title: "Charity Fund «Help the Needy»",
+        tagline: "Supporting children, elderly people, and communities in Kyrgyzstan",
+        nav: ["About","Programs","How to Help","Contacts"],
+        aboutTitle: "Introduction",
+        aboutIntro: "We are pleased to present our work and explain how we support people in Kyrgyzstan who are in need. The foundation was established to improve the quality of life for the most vulnerable groups, provide targeted assistance during difficult life circumstances, and to promote social initiatives that strengthen local communities.",
+        aboutHistoryTitle: "History of the Foundation",
+        aboutHistory1: "Help the Needy was founded in 1998 by a group of caring citizens who wanted to offer sustained support to those most in need across the country.",
+        aboutHistory2: "Since its inception the foundation has provided help to over 5,000 people by delivering essential aid, services and project-based support. We are proud of the results achieved and continue expanding our programs so that even more families and individuals can receive the assistance they need to live with dignity.",
+        missionTitle: "Mission and Values",
+        missionText: "Our mission: to provide support and care to people who face difficult life situations by offering targeted aid and programs that help overcome challenges and improve overall quality of life.",
+        missionList: [
+          "Compassion: we believe in the power of kindness and empathy to change lives.",
+          "Responsibility: we manage resources responsibly, ensuring transparency and accountability in our work.",
+          "Cooperation: we actively collaborate with partners, volunteers and donors to achieve the best outcomes."
+        ],
+        programsTitle: "Our Core Programs",
+        programs: {
+          p1Title: "1. Child Support Program",
+          p1Text: "Support for children from low-income families, including provision of educational materials, clothing and food. We work closely with schools and local initiatives to ensure aid reaches those who need it most.",
+          p2Title: "2. Medical Assistance Program",
+          p2Text: "Providing medical support for those unable to afford treatment or medicines. Services include assistance with diagnostics, funding for necessary care, and delivery of essential medication.",
+          p3Title: "3. Elderly Support Program",
+          p3Text: "Assistance to elderly people who lack support, including food delivery and home care. Special attention is given to lonely and low-mobility seniors to improve their daily living conditions.",
+          p4Title: "4. Community Development Program",
+          p4Text: "Promoting sustainable development of local communities through educational and cultural activities, support for employment initiatives, and help with small business development."
+        },
+        howTitle: "How You Can Help",
+        howIntro: "We appreciate any support — from regular donations to volunteering and sharing information about our work with others.",
+        howList: [
+          "Financial support — your donations help us expand programs and reach more people in need.",
+          "Volunteering — join our team and take part in local projects and events.",
+          "Informational support — spread the word about our foundation to friends and on social networks to attract new donors and partners."
+        ],
+        contacts: { 
+          email: "helptneneedy@gmail.com",
+          phone: "+996995655577"
+        },
+        conclusion: "We thank everyone who supports our foundation. Your help enables more people to receive the necessary assistance during difficult times. Together we can make a positive difference.",
+        donate: {
+          button: "Donate",
+          detailsTitle: "Bank details:",
+          cardLabel: "Card number:",
+          countryLabel: "Country:",
+          nameLabel: "Full name:"
+        },
+        footer: "© {year} Charity Fund «Help the Needy». All rights reserved.",
+       
+      },
+
+      kg: {
+        langCode: 'kg',
+        title: "Кайрымдуулук фонду «Help the Needy»",
+        tagline: "Балдарга, карыларга жана жамааттарга колдоо Кыргызстанда",
+        nav: ["Фонд жөнүндө","Программалар","Кантип жардам берүү","Байланыш"],
+        aboutTitle: "Киришүү",
+        aboutIntro: "Биз сиздерге фонддун ишмердүүлүгүн тааныштырып, Кыргызстанда жардамга муктаж адамдарга кандай жардам көрсөтөөрүбүз тууралуу маалымат бергибиз келет. Фонд эң осол катмардагы адамдардын жашоо сапатын жакшыртуу, кыйын учурларда колдоо көрсөтүү жана жергиликтүү социалдык демилгелерди өнүктүрүү максатында түзүлгөн.",
+        aboutHistoryTitle: "Фонддун тарыхы",
+        aboutHistory1: "«Help the Needy» фонду 1998-жылы кайрымдуу жана аракетчил жарандар тарабынан түзүлгөн, алар эң муктаж адамдарга туруктуу колдоо көрсөтүүнү көздөшкөн.",
+        aboutHistory2: "Түзүлгөндөн бери фонд 5000ден ашык адамга материалдык жана программалык жардам көрсөттү. Биз жетишкен жетишкендиктерибизге сыймыктанабыз жана программаларды кеңейтүүнү улантып, дагы көп үй-бүлөлөргө жардам көрсөтүүнү максат кылабыз.",
+        missionTitle: "Миссия жана баалуулуктар",
+        missionText: "Биздин миссия — кыйын кырдаалдагы адамдарга колдоо көрсөтүү жана алардын жашоо сапатын жакшыртуу үчүн багытталган жардам жана программаларды ишке киргизүү.",
+        missionList: [
+          "Боорукердик: жакшы мамиле жана камкордук адамдардын жашоосун өзгөртөт.",
+          "Жоопкерчилик: ресурстарды адилет жана ачык бөлүштүрүүгө умтулабыз.",
+          "Кызматташуу: өнөктөштөр, ыктыярчылар жана донорлор менен биргеликте иштеп, натыйжалуу чечимдерди иштеп чыгабыз."
+        ],
+        programsTitle: "Биздин негизги программалар",
+        programs: {
+          p1Title: "1. Балдарга жардам программасы",
+          p1Text: "Аз камсыз болгон үй-бүлөлөрдөгү балдарга билим берүүчү материалдар, кийим жана тамак-азык берүү аркылуу колдоо көрсөтөбүз. Мектептер жана жергиликтүү демилгелер менен биргеликте жардамды так бөлүштүрүп беребиз.",
+          p2Title: "2. Медициналык жардам программасы",
+          p2Text: "Дарыланууга же дары-дармектерге каражаты жетпеген адамдарга медициналык колдоо көрсөтөбүз — диагностикада жардам берүү, дарылоо үчүн каражаттарды колдоо жана зарыл болгон дарыларды жеткирүү.",
+          p3Title: "3. Кары адамдарга жардам программасы",
+          p3Text: "Кары адамдарга, өздөрүн колдогон адам жокторго азык-түлүк жана кам көрүү көрсөтөбүз. Бирок, өзгөчө көңүл жалгыз калган жана кыймыл өткөрүү кыйын болгон жарандарга бөлүнөт.",
+          p4Title: "4. Жамаатты өнүктүрүү программасы",
+          p4Text: "Билим берүү жана маданий долбоорлор, жумуш орундарын түзүү демилгелери жана кичи бизнеске колдоо аркылуу жергиликтүү коомчулукту туруктуу өнүктүрүүгө жардам кылабыз."
+        },
+        howTitle: "Кантип жардам бере аласыз?",
+        howIntro: "Биз ар кандай колдоону баалайбыз — каржылык жардамдан ыктыярдуу иштерге катышууга жана фонд жөнүндө маалымат таратууга чейин.",
+        howList: [
+          "Каржылык колдоо — сиздин салымыңыз программаларды кеңейтүүгө жана көбүрөөк кайрымдуулукка жардам берет.",
+          "Ыктыярчылык — командага кошулуп жергиликтүү долбоорлордо иштеңиз.",
+          "Маалыматтык колдоо — фонд жөнүндө айтып, жаңы донорлор менен өнөктөштөрдү табууга жардам бериңиз."
+        ],
+        contacts: {
+          email: "helptneneedy@gmail.com",
+          phone: "+996995655577"
+        },
+        conclusion: "Фондубузду колдогон ар бир адамга ыраазычылык билдиребиз. Сиздин колдооңуз кыйын учурларда дагы көп адамдарга жардам көрсөтүүгө шарт түзөт. Биргеликте биз жакшы өзгөрүүлөрдү ишке ашыра алабыз.",
+        donate: {
+          button: "Жардам берүү",
+          detailsTitle: "Реквизиттер (мисал):",
+          cardLabel: "Карта номери:",
+          countryLabel: "Өлкө:",
+          nameLabel: "Толук аты:"
+        },
+        footer: "© {year} Кайрымдуулук фонду «Help the Needy». Бардык укуктар корголгон.",
+     
+      }
+    };
+
+    // Универсальная функция подстановки текста
+    function applyText(lang){
+      const c = content[lang] || content.ru;
+
+      // header
+      document.getElementById("title").innerText = c.title;
+      document.getElementById("tagline").innerText = c.tagline;
+
+      // nav
+      const navEls = document.querySelectorAll("nav.site-nav a");
+      navEls.forEach((el,i) => el.innerText = (c.nav && c.nav[i]) ? c.nav[i] : el.innerText);
+
+      // about
+      if(document.getElementById("about-title")) document.getElementById("about-title").innerText = c.aboutTitle;
+      if(document.getElementById("about-intro")) document.getElementById("about-intro").innerText = c.aboutIntro;
+      if(document.getElementById("about-history-title")) document.getElementById("about-history-title").innerText = c.aboutHistoryTitle || "";
+      if(document.getElementById("about-history-1")) document.getElementById("about-history-1").innerText = c.aboutHistory1 || "";
+      if(document.getElementById("about-history-2")) document.getElementById("about-history-2").innerText = c.aboutHistory2 || "";
+
+      // mission
+      if(document.getElementById("mission-title")) document.getElementById("mission-title").innerText = c.missionTitle || "";
+      if(document.getElementById("mission-text")) document.getElementById("mission-text").innerText = c.missionText || "";
+      if(document.getElementById("mission-list") && c.missionList){
+        document.getElementById("mission-list").innerHTML = c.missionList.map(i => `<li>${i}</li>`).join("");
+      }
+
+      // programs
+      if(document.getElementById("programs-title")) document.getElementById("programs-title").innerText = c.programsTitle || "";
+      const programBlocks = document.querySelectorAll("#programs .program");
+      if(programBlocks && c.programs){
+        const p = c.programs;
+        if(programBlocks[0]){
+          programBlocks[0].querySelector(".program-title").innerText = p.p1Title;
+          programBlocks[0].querySelector(".program-text").innerText = p.p1Text;
+        }
+        if(programBlocks[1]){
+          programBlocks[1].querySelector(".program-title").innerText = p.p2Title;
+          programBlocks[1].querySelector(".program-text").innerText = p.p2Text;
+        }
+        if(programBlocks[2]){
+          programBlocks[2].querySelector(".program-title").innerText = p.p3Title;
+          programBlocks[2].querySelector(".program-text").innerText = p.p3Text;
+        }
+        if(programBlocks[3]){
+          programBlocks[3].querySelector(".program-title").innerText = p.p4Title;
+          programBlocks[3].querySelector(".program-text").innerText = p.p4Text;
+        }
+      }
+
+
+      // how
+      if(document.getElementById("how-title")) document.getElementById("how-title").innerText = c.howTitle || "";
+      if(document.getElementById("how-intro")) document.getElementById("how-intro").innerText = c.howIntro || "";
+      if(document.getElementById("how-list") && c.howList){
+        document.getElementById("how-list").innerHTML = c.howList.map(i => `<li>${i}</li>`).join("");
+      }
+
+      // contacts
+      if(c.contacts){
+        const cb = document.getElementById("contacts-block");
+        if(cb){
+          cb.innerHTML = `Веб-сайт: <a id="contacts-site" href="${c.contacts.site}" target="_blank" rel="noopener">${c.contacts.site}</a><br>
+            Электронная почта: <a id="contacts-email" href="mailto:${c.contacts.email}">${c.contacts.email}</a><br>
+            Телефон: <a id="contacts-phone" href="tel:${c.contacts.phone}">${c.contacts.phone}</a>`;
+        }
+      }
+
+      // conclusion
+      if(document.getElementById("conclusion-text")) document.getElementById("conclusion-text").innerText = c.conclusion || '';
+
+      // donate localized labels
+      const donateButton = document.getElementById("donate-button");
+      if(donateButton) donateButton.innerText = (c.donate && c.donate.button) ? c.donate.button : donateButton.innerText;
+      if(document.getElementById("donate-title")) document.getElementById("donate-title").innerText = (c.donate && c.donate.detailsTitle) ? c.donate.detailsTitle : '';
+      if(document.getElementById("donate-card")) {
+        const cardLabel = (c.donate && c.donate.cardLabel) ? c.donate.cardLabel : 'Номер карты:';
+        const sampleCard = document.getElementById("sample-card").innerText;
+        document.getElementById("donate-card").innerHTML = `${cardLabel} <strong id="sample-card">${sampleCard}</strong>`;
+      }
+      if(document.getElementById("donate-country")) {
+        const countryLabel = (c.donate && c.donate.countryLabel) ? c.donate.countryLabel : 'Страна:';
+        const sampleCountry = document.getElementById("sample-country").innerText;
+        document.getElementById("donate-country").innerHTML = `${countryLabel} <strong id="sample-country">${sampleCountry}</strong>`;
+      }
+      if(document.getElementById("donate-name")) {
+        const nameLabel = (c.donate && c.donate.nameLabel) ? c.donate.nameLabel : 'ФИО:';
+        const sampleName = document.getElementById("sample-name").innerText;
+        document.getElementById("donate-name").innerHTML = `${nameLabel} <strong id="sample-name">${sampleName}</strong>`;
+      }
+
+      // footer
+      const year = new Date().getFullYear();
+      const footerCopy = (c.footer || '').replace('{year}', year);
+      document.getElementById("year").innerText = year;
+      if(document.getElementById("footer-copy")) document.getElementById("footer-copy").innerText = footerCopy;
+
+      // mark active lang button
+      document.querySelectorAll(".lang-switcher button").forEach(b => b.setAttribute("aria-pressed","false"));
+      const activeBtn = document.getElementById("lang-" + lang);
+      if(activeBtn) activeBtn.setAttribute("aria-pressed","true");
+    }
+
+    // init
+    document.addEventListener('DOMContentLoaded', function(){
+      const browserLang = navigator.language ? navigator.language.slice(0,2) : 'ru';
+      const defaultLang = (['ru','en','kg'].includes(browserLang) ? browserLang : 'ru');
+      const saved = localStorage.getItem('siteLang');
+      const startLang = saved || defaultLang;
+      applyText(startLang);
+      localStorage.setItem('siteLang', startLang);
+
+      // mobile nav toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const siteNav = document.getElementById('siteNav');
+      if(mobileToggle && siteNav){
+        mobileToggle.addEventListener('click', function(){
+          const open = siteNav.classList.toggle('open');
+          this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      // close mobile nav on link click
+      document.querySelectorAll('nav.site-nav a').forEach(a=>{
+        a.addEventListener('click', ()=> {
+          if(siteNav.classList.contains('open')){
+            siteNav.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded','false');
+          }
+        });
+      });
+    });
+
+    // change language (exposed for buttons)
+    function setLang(lang){
+      if(!content[lang]) lang = 'ru';
+      applyText(lang);
+      localStorage.setItem('siteLang', lang);
+    }
+  </script>
+</body>
+</html>
